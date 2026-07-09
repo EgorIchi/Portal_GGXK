@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портал ГГХК</title>
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <script src="js/upload.js"></script>
+    <script src="js/autorizathion.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div class="active_container_main" id="container_first">
+        <div class="body_container">
+            <div class="logo" style="display: flex; align-items: center; justify-content: center;">
+                <img src="image/logo.png" alt="Логотип">
+            </div>
+            <h1 class="heading">Гомельский государственный<br>художественный колледж</h1>
+            <p class="head_down">Портал студента</p>
+            <form class="first_form">
+                <h2>Вход в систему</h2>
+                <div class="label_input">
+                    <p>Группа</p>
+                    <input type="text" id="group">
+                </div>
+                <div class="label_input" style="margin-top: 16px;">
+                    <p>Пароль</p>
+                    <input type="password" placeholder="Ваш пароль" id="password">
+                </div>
+
+                <button type="button" onclick="LogIn()">Войти</button>
+                <p class="footer_text">Пароль выдаётся куратором группы</p>
+            </form>
+        </div>
+    </div>
+    <div class="non_active_container_main" id="container_second">
+        <aside>
+            <div class="side_container">
+                <div class="header_side">
+                    <img src="image/logo.png" width="30" height="30">
+                    <p>Гомельский <br> государственный <br> художественный колледж</p>
+                </div>
+                <hr>
+                <div class="side_main">
+                    <div class="header_main_side">
+                        <p id="name_gr">Группа</p>
+                        <div class="container_buttons">
+                            <button><img src="image/calendar.png">Расписание</button>
+                            <button><img src="image/link_one.png">  Замена расписания</button>
+                            <button><img src="image/contact.png"> Справочник</button>
+                            <button><img src="image/taks.png"> Отметить отсуствие</button>
+                        </div>
+                    </div>
+                    <div class="footer_main_side">
+                        <button>Выйти</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </aside>
+        <!--<div class="header" style="border: 1px solid red;">ads</div>-->
+        <main>
+
+
+            <!--
+            <section class="" id="scheldure">
+                <div class="section_container">
+                    <h1>Расписание</h1>
+                    <p></p>
+                    <div class="container_day_button">
+                        <button>Понедельник</button>
+                        <button>Вторник</button>
+                        <button>Среда</button>
+                        <button>Четверг</button>
+                        <button>Пятница</button>
+                        <button>Суббота</button>
+                    </div>
+                    <table>
+                        <tr>
+                            <th>НАЧАЛО</th>
+                            <th>КОНЕЦ</th>
+                            <th>ПРЕДМЕТ</th>
+                            <th>ПРЕПОДОВАТЕЛЬ</th>
+                            <th>КАБ.</th>
+                            <th>ТИП</th>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+            -->
+
+            <!--
+            <section id="contact">
+
+            </section>
+            -->
+
+            <!--
+            <section id="form_absent">
+
+            </section>-->
+
+            <section class="" id="change">
+                <div class="title_section">
+                    <h1>Замена расписания</h1>
+                    <p>Актуальные изменения публикуються на Google Диске</p>
+                </div>
+                
+            </section>
+
+        </main>
+    </div>
+</body>
+
+</html>
+<script>
+    const supabaseClient = supabase.createClient('https://mfbmazyamjeyaqacbman.supabase.co', 'sb_publishable_P8ncc73iaWqhkN7nv_lefA_7KfBop48')
+    async function LogIn() {
+        var gr = document.getElementById("group").value;
+        var pas = document.getElementById("password").value;
+        // Пробуем прочитать 1 строку из любой вашей таблицы (замените 'posts' на имя вашей таблицы)
+        const { data, error } = await supabaseClient.from('Groups').select().eq('group_name', gr).eq('password', pas)
+        localStorage.setItem("group", gr)
+        if (!data || data.length === 0) {
+            alert("Ошибка")
+        }
+        else {
+            var container_first = document.getElementById("container_first");
+            var container_second = document.getElementById("container_second");
+            container_first.classList.remove("active_container_main");
+            container_first.classList.add("non_active_container_main");
+
+
+            container_second.classList.remove("non_active_container_main");
+            container_second.classList.add("active_container_main");
+        }
+
+    }
+
+
+</script>

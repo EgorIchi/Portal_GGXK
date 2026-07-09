@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --font_text: "Inter", sans-serif;
+}
+
+.heading {
+    font-family: "Roboto Slab", serif;
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 4px;
+    color: white;
+}
+
+.head_down {
+    text-align: center;
+    font-family: var(--font_text);
+    color: white;
+    font-size: 14px;
+
+}
+
+.logo {
+    margin-bottom: 16px;
+}
+
+.logo>img {
+    padding: 5px;
+    border-radius: 10%;
+    background-color: white;
+
+}
+
+#container_first {
+
+    background-color: #1c398e;
+    min-height: 100vh;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.first_form {
+    background-color: white;
+    border: 1px solid rgba(26, 43, 92, 0.14);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+    border-radius: 0.375rem;
+    min-width: 326px;
+}
+
+
+
+.first_form input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.first_form input[type="password"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.first_form select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.first_form button {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.first_form>h2 {
+    font-size: 20px;
+    font-family: "Roboto Slab", serif;
+    color: #111827;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: center;
+
+}
+
+
+
+.first_form>.label_input>p {
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font_text);
+    margin-bottom: 6px;
+    color: #111827;
+}
+
+.first_form>.label_input>input {
+    background-color: #EAEAE4;
+    padding-inline: 12px;
+    padding-block: 10px;
+    color: #111827;
+    font-family: var(--font_text);
+    font-size: 0.875rem;
+    border: 1px solid rgba(26, 43, 92, 0.14);
+    border-radius: 0.25rem;
+}
+
+.first_form>.label_input>select {
+    background-color: #EAEAE4;
+    padding-inline: 12px;
+    padding-block: 10px;
+    color: #111827;
+    font-size: 0.875rem;
+    font-family: var(--font_text);
+    border: 1px solid rgba(26, 43, 92, 0.14);
+    border-radius: 0.25rem;
+}
+
+.first_form>.label_input>select>option {
+    color: #111827;
+    font-size: 0.875rem;
+    font-family: var(--font_text);
+    border: 1px solid rgba(26, 43, 92, 0.14);
+}
+
+.first_form>button {
+    color: white;
+    background-color: #1c398e;
+    padding-block: 10px;
+    font-size: 14px;
+    font-family: var(--font_text);
+    font-weight: 600;
+    margin-top: 16px;
+    border-radius: 0.25rem;
+    border: 1px solid transparent;
+
+
+}
+
+.first_form>.footer_text {
+    color: #6B7280;
+    font-size: 12px;
+    font-family: var(--font_text);
+    margin-top: 20px;
+    text-align: center;
+}
+
+.first_form>.warning {
+    margin-top: 16px;
+    font-family: var(--font_text);
+}
+
+/*
+Это конец первого контейнера
+*/
+#container_second {
+
+    
+    /* Переводим в режим флекса, чтобы меню и контент встали в ряд */
+    width: 100%;
+    min-height: 100vh;
+}
+
+aside {
+    background-color: #1c398e;
+    width: 300px;
+    /* Фиксированная ширина синего меню */
+    min-width: 300px;
+    /* Запрещаем ему сжиматься */
+
+    display: flex;
+    flex-direction: column;
+}
+
+.header_side {
+    display: flex;
+    align-items: start;
+    padding: 16px;
+    gap: 10px;
+}
+
+.header_side>p {
+    font-family: "Roboto Slab", serif;
+    color: #E8EAF0;
+    font-size: 12px;
+    font-weight: 700;
+
+}
+
+.header_side>img {
+    padding: 5px;
+    border-radius: 10%;
+    background-color: white;
+}
+
+.side_main {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+
+
+
+}
+
+.container_buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+#name_gr {
+    display: inline-flex;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(232, 234, 240, 0.65);
+    font-family: "Roboto Slab", serif;
+    padding: 4px 8px;
+
+}
+
+.container_buttons>button {
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    font-weight: 400;
+    font-size: 14px;
+    font-family: var(--font_text);
+    padding-block: 10px;
+    color: white;
+    border: 1px solid transparent;
+    gap: 10px;
+}
+
+
+
+main {
+    padding: 40px;
+    flex-grow: 1;
+}
+
+
+
+/*
+Конец второго контейнера
+*/
+.active_container_main {
+    display: flex;
+}
+
+.non_active_container_main {
+    display: none;
+}
+
+
+/*Секции*/
